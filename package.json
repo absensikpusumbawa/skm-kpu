@@ -1,0 +1,11 @@
+{
+  "name": "form-skm-github",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Formulir Survei Kepuasan Masyarakat untuk GitHub Pages dan Google Sheets",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "engines": { "node": ">=22" }
+}

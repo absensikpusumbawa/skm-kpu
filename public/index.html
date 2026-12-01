@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124b48">
+  <meta name="description" content="Sampaikan pengalaman Anda melalui Survei Kepuasan Masyarakat untuk membantu perbaikan pelayanan.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Survei Kepuasan Masyarakat</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./questionnaires.js" defer></script>
+  <script src="./core.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#survey">Langsung ke formulir</a>
+  <div class="preview-banner" id="mode-banner"><span class="preview-tag">PRATINJAU</span> Contoh formulir · Jawaban tidak dikirim.</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Beranda survei">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 8h18v13H15l-6 5v-5H7V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11 14 3 3 7-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><strong data-institution>Unit Pelayanan KPU</strong><span id="institution-short">Survei Kepuasan Masyarakat</span></span>
+      </a>
+      <div class="header-right"><span class="header-caption">SURVEI KEPUASAN MASYARAKAT</span><span class="period" id="period">Triwulan IV 2026</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="intro" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> SUARA MASYARAKAT</div>
+      <h1 id="hero-title">Layanan yang baik<br> dimulai dari<br> <em>suara Anda.</em></h1>
+      <p class="intro-description">Bagikan pengalaman Anda. Setiap masukan membantu kami memahami apa yang sudah baik dan apa yang perlu diperbaiki.</p>
+      <div class="quick-facts">
+        <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg> Sekitar 5 menit</span>
+        <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v6c0 4-7 9-7 9S5 16 5 12V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Tanpa nama atau NIK</span>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 410 235" fill="none">
+          <path d="M38 205H373" stroke="#ccdfdc" stroke-width="1.5"/>
+          <circle cx="211" cy="116" r="98" fill="#e5f0eb"/>
+          <circle cx="330" cy="51" r="19" fill="#f6d98b"/>
+          <path d="M71 162c-18-18-17-39-5-50 18 7 28 24 25 45" fill="#9fc1b2"/>
+          <path d="M79 205c0-36 1-57-12-78" stroke="#538273" stroke-width="2.5"/>
+          <path d="M77 170c6-25 23-39 39-33 0 20-13 35-39 33" fill="#a9cdbf"/>
+          <rect x="120" y="35" width="166" height="170" rx="15" fill="white" stroke="#ceded8" stroke-width="1.5" transform="rotate(-5 120 35)"/>
+          <rect x="142" y="58" width="101" height="7" rx="3.5" fill="#214f4b" transform="rotate(-5 142 58)"/>
+          <rect x="144" y="73" width="75" height="5" rx="2.5" fill="#c3d6cf" transform="rotate(-5 144 73)"/>
+          <rect x="144" y="99" width="21" height="21" rx="6" fill="#d9ede3" transform="rotate(-5 144 99)"/>
+          <path d="m149 109 5 4 7-9" stroke="#26705b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m178 102 71-6M179 111l49-4" stroke="#b4cbc1" stroke-width="5" stroke-linecap="round"/>
+          <rect x="147" y="134" width="21" height="21" rx="6" fill="#d9ede3" transform="rotate(-5 147 134)"/>
+          <path d="m152 144 5 4 7-9" stroke="#26705b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m181 137 71-6M182 146l39-3" stroke="#b4cbc1" stroke-width="5" stroke-linecap="round"/>
+          <rect x="240" y="141" width="105" height="51" rx="16" fill="#124b48"/>
+          <path d="m262 189-3 16 24-16" fill="#124b48"/>
+          <circle cx="265" cy="166" r="4" fill="#e2eee6"/><circle cx="292" cy="166" r="4" fill="#e2eee6"/><circle cx="319" cy="166" r="4" fill="#e2eee6"/>
+          <path d="m98 50 2-8 3 8 8 3-8 2-3 8-2-8-8-2 8-3Z" fill="#7ba98f"/>
+        </svg>
+      </div>
+      <div class="aside-note"><span class="note-icon" aria-hidden="true">i</span><p>Tidak ada jawaban benar atau salah. Nilailah berdasarkan pengalaman layanan Anda.</p></div>
+    </aside>
+
+    <section class="survey-card" id="survey" aria-label="Formulir Survei Kepuasan Masyarakat">
+      <nav class="stepper" aria-label="Tahapan pengisian">
+        <ol>
+          <li class="is-active" data-step-indicator="0" aria-current="step"><span class="step-number">1</span><span>Profil</span></li>
+          <li data-step-indicator="1"><span class="step-number">2</span><span>Penilaian</span></li>
+          <li data-step-indicator="2"><span class="step-number">3</span><span>Konfirmasi</span></li>
+        </ol>
+        <div class="step-track"><span id="step-progress"></span></div>
+      </nav>
+      <noscript><p class="form-message">Aktifkan JavaScript untuk mengisi formulir ini.</p></noscript>
+      <div class="form-message" id="config-error" role="alert" hidden></div>
+      <form id="skm-form" novalidate>
+        <div class="honey" aria-hidden="true"><label for="website">Biarkan kolom ini kosong</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-step" data-panel="0">
+          <div class="section-heading"><span class="section-kicker">KENALI PENGALAMAN ANDA</span><h2 id="step-title-0" tabindex="-1">Layanan apa yang Anda gunakan?</h2><p>Ceritakan sedikit tentang kunjungan Anda sebelum memberikan penilaian.</p></div>
+          <div class="field"><label for="service">Jenis layanan <span class="required" aria-hidden="true">*</span></label><div class="select-wrap"><select id="service" name="service" required><option value="">Pilih layanan yang Anda gunakan</option></select></div><p class="field-help" id="service-help">Pilih salah satu dari enam layanan KPU.</p></div>
+          <fieldset class="channel-field" id="channel-field" hidden><legend>Kanal PPID yang Anda gunakan <span class="required" aria-hidden="true">*</span></legend><div class="channel-options">
+            <label class="channel-option"><input type="radio" name="channel" value="offline"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-6 9 6M5 9v11h14V9M9 20v-6h6v6M10 9h4"/></svg>Tatap muka</span></label>
+            <label class="channel-option"><input type="radio" name="channel" value="online"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13h10"/></svg>Online</span></label>
+            <label class="channel-option"><input type="radio" name="channel" value="hybrid"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5Z"/></svg>Keduanya</span></label>
+          </div></fieldset>
+          <div class="field"><label for="serviceDate">Tanggal menerima layanan <span class="required" aria-hidden="true">*</span></label><input id="serviceDate" name="serviceDate" type="date" required aria-describedby="date-help"><p class="field-help" id="date-help">Untuk layanan pada 1 Oktober–31 Desember 2026; pilih tanggal yang sudah terjadi.</p></div>
+          <div class="profile-details profile-section"><h3>Profil responden</h3><p class="field-help">Diisi sesuai kategori pada kuesioner KPU. Nama dan NIK tidak diminta.</p><div class="profile-grid">
+            <div class="field"><label for="gender">Jenis kelamin <span class="required">*</span></label><div class="select-wrap"><select id="gender" name="gender" required><option value="">Pilih jenis kelamin</option></select></div></div>
+            <div class="field"><label for="ageGroup">Kelompok usia <span class="required">*</span></label><div class="select-wrap"><select id="ageGroup" name="ageGroup" required><option value="">Pilih kelompok usia</option></select></div></div>
+            <div class="field"><label for="education">Pendidikan <span class="required">*</span></label><div class="select-wrap"><select id="education" name="education" required><option value="">Pilih pendidikan terakhir</option></select></div></div>
+            <div class="field"><label for="occupation">Pekerjaan <span class="required">*</span></label><div class="select-wrap"><select id="occupation" name="occupation" required><option value="">Pilih pekerjaan</option></select></div></div>
+          </div><div class="field occupation-other" id="occupation-other-field" hidden><label for="occupationOther">Sebutkan pekerjaan <span class="required">*</span></label><input id="occupationOther" name="occupationOther" type="text" maxlength="100" placeholder="Jenis pekerjaan Anda"></div>
+          <fieldset class="disability-field"><legend>Apakah Anda merupakan penyandang disabilitas/pendamping penyandang disabilitas? <span class="required">*</span></legend><div class="inline-options"><label><input type="radio" name="disability" value="ya" required> Ya</label><label><input type="radio" name="disability" value="tidak"> Tidak</label></div></fieldset>
+          <fieldset class="disability-field" id="disability-types-field" hidden><legend>Jenis disabilitas yang Anda miliki/dampingi <span class="required">*</span></legend><p class="field-help">Pilih kategori yang sesuai. Dapat memilih lebih dari satu.</p><div class="disability-options" id="disability-types"></div></fieldset>
+          </div>
+          <p class="required-note"><span class="required">*</span> Wajib diisi</p>
+        </div>
+
+        <div class="form-step" data-panel="1" hidden>
+          <div class="question-page-label" id="question-page-label">Pertanyaan 1–4</div>
+          <div class="section-heading"><span class="section-kicker">PENGALAMAN PELAYANAN</span><h2 id="step-title-1" tabindex="-1">Bagaimana pengalaman Anda?</h2><p>Tanggapi setiap pernyataan sesuai pengalaman Anda. Pilihan jawaban mengikuti kuesioner KPU.</p></div>
+          <div class="rating-progress"><span id="answer-count" role="status" aria-live="polite">0 pertanyaan dijawab</span><span class="rating-hint" id="question-page-caption">Bagian 1 dari 4</span></div>
+          <div id="questions"></div>
+          <div class="field suggestion-field"><label for="suggestion">Apa yang dapat kami perbaiki? <span class="optional">Opsional</span></label><textarea id="suggestion" name="suggestion" rows="4" maxlength="1500" placeholder="Tuliskan saran atau pengalaman Anda di sini…" aria-describedby="suggestion-help"></textarea><div class="textarea-meta"><span id="suggestion-help">Hindari menuliskan nama, NIK, atau nomor telepon.</span><span id="character-count">0/1500</span></div></div>
+        </div>
+
+        <div class="form-step" data-panel="2" hidden>
+          <div class="section-heading"><span class="section-kicker">SELANGKAH LAGI</span><h2 id="step-title-2" tabindex="-1">Periksa penilaian Anda.</h2><p>Pastikan jawaban sudah sesuai. Anda masih dapat kembali untuk mengubahnya sebelum dikirim.</p></div>
+          <div class="review-service" id="review-service"></div>
+          <dl class="review-answers" id="review-answers"></dl>
+          <div class="review-suggestion" id="review-suggestion" hidden><h3>Saran Anda</h3><p></p></div>
+          <div class="privacy-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><div><strong>Masukan untuk perbaikan layanan</strong><p>Formulir tidak meminta nama atau NIK. Saat dikirim, jawaban dan profil yang Anda isi, termasuk informasi disabilitas bila ada, disimpan untuk pengelola survei. Jangan sertakan data pribadi dalam saran.</p></div></div>
+          <label class="consent"><input type="checkbox" id="consent" name="consent" required><span>Saya memberikan penilaian berdasarkan pengalaman saya dan bersedia jawaban serta profil yang saya isi digunakan untuk evaluasi pelayanan.</span></label>
+        </div>
+        <div class="form-message" id="form-message" role="alert" hidden></div>
+        <p class="retry-note" id="retry-note" hidden>Jawaban ditahan sementara agar pengiriman ulang menggunakan nomor yang sama. Coba kirim ulang sebelum menutup halaman.</p>
+        <div class="form-actions" id="form-actions"><button type="button" class="button button-secondary" id="back" hidden>Kembali</button><span class="step-caption" id="step-caption">Langkah 1 dari 3</span><button type="button" class="button button-primary" id="next">Lanjut ke penilaian</button><button type="submit" class="button button-primary" id="submit" hidden>Selesaikan simulasi</button></div>
+      </form>
+      <div class="success-panel" id="success-panel" hidden>
+        <div class="success-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m12 25 8 8 16-18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="section-kicker" id="success-kicker">PRATINJAU FORMULIR</span>
+        <h2 id="success-title" tabindex="-1">Simulasi selesai.</h2>
+        <p id="success-text">Anda sudah mencoba seluruh alur formulir. Jawaban contoh ini tidak dikirim dan tidak masuk ke rekap survei.</p>
+        <div class="receipt" id="receipt-box" hidden><span>Nomor bukti pengisian</span><strong id="receipt"></strong><button type="button" class="text-button" id="copy-receipt">Salin nomor</button></div>
+        <button type="button" class="button button-primary" id="restart">Kembali ke awal</button>
+      </div>
+      <div class="card-footer"><span class="small-shield" aria-hidden="true">✓</span> Pendapat Anda membantu perbaikan pelayanan.</div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Survei Kepuasan Masyarakat · <span data-institution>Unit Pelayanan KPU</span></span><button type="button" class="text-button" id="privacy-open">Tentang privasi</button></footer>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-heading"><h2 id="privacy-title">Tentang privasi</h2><button type="button" id="privacy-close" class="close-button" aria-label="Tutup informasi privasi">×</button></div><p>Formulir ini tidak meminta nama, NIK, nomor telepon, atau alamat lengkap. Profil responden mengikuti kategori pada kuesioner KPU, termasuk kategori disabilitas atau pendamping bila dipilih.</p><p>Jika formulir aktif, data yang dikirim mencakup layanan, tanggal layanan, penilaian, saran, profil responden, serta waktu dan nomor pengisian. Jawaban disimpan di Google Sheets milik pengelola untuk evaluasi layanan.</p><p>Website tidak menyediakan halaman publik untuk membaca jawaban. Kebijakan penyimpanan serta akses data ditetapkan oleh instansi pengelola. Infrastruktur hosting dapat memproses metadata teknis sesuai kebijakan penyedianya.</p><p class="dialog-preview-note" id="privacy-preview">Dalam pratinjau ini, jawaban hanya dipakai selama halaman dibuka dan tidak dikirim ke server.</p></dialog>
+</body>
+</html>
