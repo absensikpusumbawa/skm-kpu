@@ -6,7 +6,7 @@ Website Survei Kepuasan Masyarakat untuk **GitHub Pages**, dengan penyimpanan me
 
 - Paket dibuka dalam **mode pratinjau**: jawaban tidak dikirim ke server dan tidak masuk ke rekap.
 - Identitas sementara adalah **Unit Pelayanan KPU**. Nama satuan kerja belum ditetapkan.
-- Repository publik **[eci21/skm-kpu](https://github.com/eci21/skm-kpu)** sudah dibuat pada branch `main`. Sumber deployment GitHub Pages sudah diatur ke **GitHub Actions**. Deployment website masih menunggu penyelesaian; situs belum dinyatakan aktif.
+- **Pratinjau website sudah terbit di [https://eci21.github.io/skm-kpu/](https://eci21.github.io/skm-kpu/)**. Build dan deployment GitHub Actions berhasil, dan halaman enam layanan sudah dibuka untuk verifikasi. Repository publik **[eci21/skm-kpu](https://github.com/eci21/skm-kpu)** menggunakan branch `main` dengan sumber Pages **GitHub Actions**.
 - Backend tersedia di `backend/`, tetapi masih harus dipasang dan diterbitkan pada akun Google pengelola. **Pengiriman ke spreadsheet sungguhan belum diuji.**
 - Metode per layanan di bawah merupakan **ASUMSI AWAL yang belum dikonfirmasi pengguna**. Penggabungan pasangan pertanyaan hybrid juga perlu disepakati sebelum mode aktif digunakan.
 
@@ -119,7 +119,7 @@ Layar berhasil pada mode aktif hanya boleh muncul setelah server mengonfirmasi I
 
 ## 5. Deploy melalui GitHub
 
-Repository tujuan adalah **[eci21/skm-kpu](https://github.com/eci21/skm-kpu)**, bersifat publik, dengan branch `main`. Pengaturan **Pages → Source: GitHub Actions** sudah tersimpan. Deployment masih menunggu penyelesaian dan konfigurasi formulir tetap **pratinjau**; backend Google Apps Script belum diterbitkan. Repository berisi kode, bukan jawaban survei atau salinan surat unggahan pengguna.
+Repository tujuan adalah **[eci21/skm-kpu](https://github.com/eci21/skm-kpu)**, bersifat publik, dengan branch `main`. Pengaturan **Pages → Source: GitHub Actions** sudah tersimpan dan deployment berhasil. **Pratinjau aktif tersedia di [https://eci21.github.io/skm-kpu/](https://eci21.github.io/skm-kpu/)**. Formulir tetap dalam mode **pratinjau**: menyelesaikan simulasi tidak mengirim atau menyimpan jawaban, dan backend Google Apps Script belum diterbitkan. Repository berisi kode, bukan jawaban survei atau salinan surat unggahan pengguna.
 
 ### Dengan GitHub Actions
 
@@ -127,7 +127,7 @@ Repository tujuan adalah **[eci21/skm-kpu](https://github.com/eci21/skm-kpu)**, 
 2. Pengaturan **Settings → Pages → Build and deployment → Source** sudah menggunakan **GitHub Actions**; pertahankan pilihan ini untuk workflow yang disediakan.
 3. Buka **Actions**, pilih **Deploy formulir SKM ke GitHub Pages**, lalu jalankan workflow jika belum otomatis berjalan.
 4. Workflow menjalankan tes, membangun folder `dist/`, dan menerbitkan file publik ke Pages.
-5. Gunakan alamat yang dikembalikan deployment GitHub setelah statusnya berhasil. Alamat belum boleh dinyatakan aktif hanya berdasarkan pola nama akun/repository.
+5. Alamat deployment saat ini adalah **https://eci21.github.io/skm-kpu/**. Untuk perubahan berikutnya, periksa keberhasilan workflow sebelum menganggap versi baru sudah terbit.
 
 Perubahan pada `main` menjalankan workflow kembali. Alamat aset relatif mendukung project Pages di dalam subfolder repository.
 
