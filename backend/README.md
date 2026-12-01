@@ -10,7 +10,7 @@ Backend ini menerima jawaban dari website GitHub Pages dan menyimpannya pada Goo
 2. Dari spreadsheet, buka **Extensions / Ekstensi → Apps Script**. Ganti isi `Code.gs` dengan file `backend/Code.gs`.
 3. Pada **Project Settings**, aktifkan **Show “appsscript.json” manifest file in editor**. Ganti manifest dengan `backend/appsscript.json`.
 4. Pilih fungsi `setup`, kemudian klik **Run / Jalankan** dan selesaikan otorisasi menggunakan akun pengelola.
-5. Fungsi setup membuat tab **Jawaban** dengan **42 kolom** dan tab **Rekap** dengan blok terpisah untuk keenam layanan. Zona waktu spreadsheet disetel ke **Asia/Makassar**.
+5. Fungsi setup memeriksa tab **DataSistem** dengan **43 kolom** (termasuk nama di AQ) dan tab **Rekap** dengan blok terpisah untuk keenam layanan. Tab **Jawaban** adalah tampilan ringkas; DataSistem disembunyikan untuk mengurangi kolom teknis yang terlihat. Zona waktu spreadsheet disetel ke **Asia/Makassar**.
 6. Periksa **Project Settings → Script properties**. Setup akan mengisi pengaturan berikut.
 
 | Properti | Nilai awal | Kegunaan |
@@ -63,19 +63,20 @@ Target responden ditampilkan sebagai **status kelengkapan**. Target ini tidak me
 
 ## 4. Profil dan kontrak kiriman
 
-Payload memakai **`schemaVersion: 2`** dan tepat **19 field**:
+Payload memakai **`schemaVersion: 2`** dan tepat **20 field**:
 
 ```text
-schemaVersion, surveyId, submissionId, service, channel, serviceDate,
+schemaVersion, surveyId, submissionId, service, channel, serviceDate, respondentName,
 ageGroup, gender, education, occupation, occupationOther,
 disability, disabilityTypes, answers, suggestion, consent, website,
 startedAt, clientSubmittedAt
 ```
 
-Tidak ada nama, NIK, nomor telepon, alamat, atau email. Profil yang diminta mengikuti kuesioner sumber; jawaban profil dan disabilitas hanya tersedia bagi pengelola spreadsheet.
+Ada **nama responden** untuk administrasi SKM, namun tidak ada NIK, nomor telepon, alamat, atau email. Nama, profil, dan disabilitas hanya tersedia bagi pengelola spreadsheet yang berwenang.
 
 | Field | Pilihan/aturan |
 | --- | --- |
+| `respondentName` | Nama responden wajib 2–100 karakter; tidak boleh mengandung baris baru. |
 | `ageGroup` | `under-17`, `17-25`, `26-34`, `35-44`, `45-54`, `55-65`, `over-65` |
 | `gender` | `laki-laki`, `perempuan` |
 | `education` | `tidak-sekolah`, `sd`, `smp`, `sma`, `d1-d3`, `d4-s1`, `s2`, `s3` |
@@ -121,6 +122,7 @@ p11a, p11b, p12a, p12b, p13, p14, p15, p16a, p16b
 | AM | Persetujuan |
 | AN:AO | Waktu mulai/kirim dari perangkat |
 | AP | Sidik isi SHA-256 untuk idempotensi, disembunyikan dari tampilan awal |
+| AQ | Nama responden, ditampilkan pada tab Jawaban ringkas |
 
 Rekap memiliki ringkasan enam layanan di atas dan satu blok rinci per layanan di bawah. Perhitungan dibatasi oleh ID survei di `B3`, periode di `B4`/`E4`, dan ID layanan pada blok masing-masing. Setiap blok menampilkan jumlah bernilai dan nilai rata-rata (NRR) 16 pertanyaan, diikuti NRR sembilan unsur.
 
@@ -167,7 +169,7 @@ Tidak ada pembalikan skor otomatis. Pengambilan sampel, kelengkapan, pembahasan 
 
 1. Buka URL `/exec` langsung. Respons hanya menampilkan status dan `schemaVersion: 2`; ini tidak membuktikan spreadsheet telah siap.
 2. Buka website dari browser tanpa login akun pengelola. Isi dan kirim satu jawaban uji.
-3. Pastikan bukti penerimaan muncul dan **satu baris** dengan **42 kolom** masuk ke `Jawaban`.
+3. Pastikan bukti penerimaan muncul dan **satu baris** dengan **43 kolom** masuk ke `Jawaban`.
 4. Uji PPID pada ketiga kanal. Periksa komposit P11/P12/P16 dan raw AF:AK; sel subjawaban nonaktif harus kosong.
 5. Uji layanan non-PPID. Pastikan tepat 16 P tercatat dan raw AF:AK kosong.
 6. Kirim ulang payload dengan ID dan isi sama; jumlah baris tidak boleh bertambah. Ubah isi dengan ID yang sama; backend harus menolak konflik.

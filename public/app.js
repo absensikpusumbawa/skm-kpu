@@ -132,7 +132,7 @@
   function buildReview() {
     const data = new FormData(form);
     const box = $("review-service");
-    box.replaceChildren(el("strong", "", selectedLabel("service")), el("p", "", `${channels[selectedChannel()]} · ${dateLabel(data.get("serviceDate"))}`));
+    box.replaceChildren(el("strong", "", selectedLabel("service")), el("p", "", "Nama responden: " + $("respondentName").value.trim()), el("p", "", `${channels[selectedChannel()]} · ${dateLabel(data.get("serviceDate"))}`));
     const profiles = ["ageGroup", "gender", "education", "occupation"].filter(id => $(id).value).map(selectedLabel);
     if ($("occupation").value === "lainnya") profiles.push($("occupationOther").value.trim());
     const disability = form.querySelector('input[name="disability"]:checked');
@@ -180,6 +180,8 @@
   }
   function validateStep() {
     if (step === 0) {
+      const name = $("respondentName");
+      if (name.value.trim().length < 2 || name.value.trim().length > 100 || /[\r\n]/.test(name.value)) { message("Isi nama responden dengan benar (2–100 karakter)."); name.focus(); return false; }
       const service = $("service");
       const channel = selectedChannel();
       if (!config.services.some(s => s.id === service.value)) { message("Pilih jenis layanan yang Anda gunakan terlebih dahulu."); service.focus(); return false; }
@@ -228,7 +230,7 @@
     const channel = selectedChannel();
     return {
       schemaVersion: 2, surveyId: config.surveyId, submissionId,
-      service: service.id, channel, serviceDate: data.get("serviceDate"),
+      service: service.id, channel, serviceDate: data.get("serviceDate"), respondentName: $("respondentName").value.trim(),
       ageGroup: data.get("ageGroup"), gender: data.get("gender"), education: data.get("education"),
       occupation: data.get("occupation"), occupationOther: data.get("occupation") === "lainnya" ? $("occupationOther").value.trim() : "",
       disability: data.get("disability"), disabilityTypes: data.get("disability") === "ya" ? data.getAll("disabilityTypes") : [],

@@ -13,7 +13,7 @@ function samplePayload(changes = {}) {
   return {
     schemaVersion: 2, surveyId: 'skm-kpu-tw4-2026',
     submissionId: 'c4421285-8b16-488a-a87f-d0f8af7cf2c0',
-    service: 'pendidikan-pemilih', channel: 'offline', serviceDate: '2026-11-25',
+    service: 'pendidikan-pemilih', channel: 'offline', serviceDate: '2026-11-25', respondentName: 'Responden Uji',
     ageGroup: '26-34', gender: 'perempuan', education: 'd4-s1', occupation: 'asn',
     occupationOther: '', disability: 'tidak', disabilityTypes: [],
     answers: Object.fromEntries(Array.from({ length: 16 }, (_, i) => ['p' + (i + 1), 4])),
@@ -42,7 +42,7 @@ function harness(options = {}) {
   let onAppend;
   const sheet = {
     getLastRow() { return rows.length; },
-    getMaxColumns() { return options.maxColumns || 42; },
+    getMaxColumns() { return options.maxColumns || 43; },
     getRange(row, column, count = 1, width = 1) {
       return {
         getValues() { return rows.slice(row - 1, row - 1 + count).map(entry => entry.slice(column - 1, column - 1 + width)); },
@@ -77,7 +77,7 @@ function harness(options = {}) {
       releaseLock() { stats.releases++; locked = false; }
     }; } },
     SpreadsheetApp: {
-      openById(id) { assert.equal(id, 'test-sheet-id'); stats.opens++; return { getSheetByName(name) { return name === 'Jawaban' && !options.missingSheet ? sheet : null; } }; },
+      openById(id) { assert.equal(id, 'test-sheet-id'); stats.opens++; return { getSheetByName(name) { return name === 'DataSistem' && !options.missingSheet ? sheet : null; } }; },
       flush() { stats.flushes++; if (remainingFlushFailures > 0) { remainingFlushFailures--; throw new Error('SECRET_FLUSH_FAILURE'); } }
     },
     Utilities: {
@@ -122,13 +122,14 @@ function summaryEvaluator(formulas, supplied) {
   return value;
 }
 
-test('16 pertanyaan layanan offline disimpan sebagai 42 kolom, baru sukses setelah flush', () => {
+test('16 pertanyaan layanan offline disimpan sebagai 43 kolom, baru sukses setelah flush', () => {
   const h = harness(), payload = samplePayload(), response = h.post(payload);
-  assert.equal(Object.keys(payload).length, 19);
+  assert.equal(Object.keys(payload).length, 20);
   assert.equal(response.ok, true);
   assert.match(response.receipt, /^SKM-[0-9A-F]{16}$/);
   assert.equal(h.rows.length, 2);
-  assert.equal(h.rows[1].length, 42);
+  assert.equal(h.rows[1].length, 43);
+  assert.equal(h.rows[1][42], 'Responden Uji');
   assert.equal(h.rows[1][5], 'offline');
   assert.deepEqual(h.rows[1].slice(15, 31), Array(16).fill(4));
   assert.deepEqual(h.rows[1].slice(31, 37), Array(6).fill(''));
@@ -286,7 +287,7 @@ test('payload rusak, schema lama, consent/honeypot/timing/saran tidak valid dito
   const payload = samplePayload();
   for (const invalid of [
     '{', 'null', '[]', 'x'.repeat(12001),
-    { ...payload, schemaVersion: 1 }, { ...payload, surveyId: 'skm-2026' },
+    { ...payload, schemaVersion: 1 }, { ...payload, respondentName: '' }, { ...payload, respondentName: 'a\nb' }, { ...payload, surveyId: 'skm-2026' },
     { ...payload, consent: false }, { ...payload, website: 'spam' },
     { ...payload, service: 'informasi' }, { ...payload, suggestion: 'x'.repeat(1501) },
     { ...payload, startedAt: payload.clientSubmittedAt }, { ...payload, tambahan: 'x' }
@@ -315,9 +316,9 @@ test('rumus Rekap memakai 16 NRR P menuju 9 NRR unsur: contoh pembeda memberi 91
   assert.equal(evaluate('B42'), 'A');
   assert.ok(Math.abs(evaluate('B45') - (41 / 11) * 25) < 1e-10); // SPKP: 1 rendah dari 11.
   assert.equal(evaluate('B46'), 70); // SPAK: P8 dan P9 rendah dari 5.
-  assert.match(formulas.C23, /Jawaban!\$D\$2:\$D,\$B\$3/);
-  assert.match(formulas.C23, /Jawaban!\$E\$2:\$E,\$B\$19/);
-  assert.match(formulas.C23, /Jawaban!\$H\$2:\$H/);
+  assert.match(formulas.C23, /DataSistem!\$D\$2:\$D,\$B\$3/);
+  assert.match(formulas.C23, /DataSistem!\$E\$2:\$E,\$B\$19/);
+  assert.match(formulas.C23, /DataSistem!\$H\$2:\$H/);
 });
 
 test('kategori memakai raw4 full precision, tanpa pembulatan sebelum batas', () => {

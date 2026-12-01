@@ -6,7 +6,7 @@
  */
 const SKM_ = Object.freeze({
   version: 2,
-  answersSheet: 'Jawaban',
+  answersSheet: 'DataSistem',
   summarySheet: 'Rekap',
   defaultSurvey: 'skm-kpu-tw4-2026',
   periodStart: '2026-10-01',
@@ -28,7 +28,7 @@ const SKM_ = Object.freeze({
     'pelajar-mahasiswa', 'petani-nelayan', 'freelance', 'pensiunan', 'lainnya'],
   disabilityTypes: ['fisik', 'intelektual', 'mental', 'sensorik'],
   keys: ['schemaVersion', 'surveyId', 'submissionId', 'service', 'channel',
-    'serviceDate', 'ageGroup', 'gender', 'education', 'occupation', 'occupationOther',
+    'serviceDate', 'respondentName', 'ageGroup', 'gender', 'education', 'occupation', 'occupationOther',
     'disability', 'disabilityTypes', 'answers', 'suggestion', 'consent', 'website',
     'startedAt', 'clientSubmittedAt'],
   groups: [
@@ -55,7 +55,7 @@ const SKM_ = Object.freeze({
     'P11 (komposit untuk PPID)', 'P12 (komposit untuk PPID)', 'P13', 'P14', 'P15',
     'P16 (komposit untuk PPID)',
     'P11a mentah', 'P11b mentah', 'P12a mentah', 'P12b mentah', 'P16a mentah', 'P16b mentah',
-    'Saran', 'Persetujuan', 'Mulai pengisian (perangkat)', 'Dikirim (perangkat)', 'Sidik isi SHA-256'
+    'Saran', 'Persetujuan', 'Mulai pengisian (perangkat)', 'Dikirim (perangkat)', 'Sidik isi SHA-256', 'Nama responden'
   ]
 });
 
@@ -107,7 +107,7 @@ function setup() {
   if (!answers.getFilter()) answers.getRange(1, 1, answers.getMaxRows(), SKM_.headers.length).createFilter();
   writeSummary_(summary, config);
   SpreadsheetApp.flush();
-  return 'Siap: 42 kolom Jawaban dan rekap terpisah enam layanan. Terbitkan Web app lalu uji sambungan sebelum digunakan.';
+  return 'Siap: 43 kolom teknis dan rekap terpisah enam layanan. Terbitkan Web app lalu uji sambungan sebelum digunakan.';
 }
 
 function doGet() {
@@ -192,6 +192,9 @@ function parseRequest_(e, config, now) {
   if (typeof input.service !== 'string' || !SKM_.services.some(function (service) { return service.id === input.service; })) {
     fail_('INVALID_SERVICE', 'Pilih salah satu dari enam layanan yang tersedia.');
   }
+  if (typeof input.respondentName !== 'string' || input.respondentName.trim().length < 2 || input.respondentName.trim().length > 100 || /[\r\n\u0000]/.test(input.respondentName)) {
+    fail_('INVALID_PROFILE', 'Isi nama responden dengan 2–100 karakter tanpa baris baru.');
+  }
   const mode = config.modes[input.service];
   if (SKM_.channels.indexOf(input.channel) === -1 || (mode !== 'hybrid' && input.channel !== mode)) {
     fail_('INVALID_CHANNEL', 'Kanal layanan tidak sesuai dengan kuesioner layanan yang dipilih.');
@@ -241,7 +244,7 @@ function parseRequest_(e, config, now) {
   const disabilityTypes = SKM_.disabilityTypes.filter(function (type) { return input.disabilityTypes.indexOf(type) !== -1; });
   return {
     schemaVersion: SKM_.version, surveyId: input.surveyId, submissionId: input.submissionId.toLowerCase(),
-    service: input.service, channel: input.channel, serviceDate: input.serviceDate,
+    service: input.service, channel: input.channel, serviceDate: input.serviceDate, respondentName: input.respondentName.trim(),
     ageGroup: input.ageGroup, gender: input.gender, education: input.education,
     occupation: input.occupation, occupationOther: input.occupationOther.trim(),
     disability: input.disability, disabilityTypes: disabilityTypes, answers: answers,
@@ -305,13 +308,13 @@ function toRow_(payload, config, received, receipt, fingerprint) {
   SKM_.rawSubKeys.forEach(function (key) {
     row.push(mode === 'hybrid' && payload.answers[key] !== null ? payload.answers[key] : '');
   });
-  return row.concat([sheetText_(payload.suggestion), true, new Date(payload.startedAt), new Date(payload.clientSubmittedAt), fingerprint]);
+  return row.concat([sheetText_(payload.suggestion), true, new Date(payload.startedAt), new Date(payload.clientSubmittedAt), fingerprint, sheetText_(payload.respondentName)]);
 }
 function ensureColumns_(sheet, needed) {
   if (sheet.getMaxColumns() < needed) sheet.insertColumnsAfter(sheet.getMaxColumns(), needed - sheet.getMaxColumns());
 }
 function assertHeaders_(sheet) {
-  if (sheet.getMaxColumns() < SKM_.headers.length) fail_('SCHEMA_MISMATCH', 'Penyimpanan belum memakai 42 kolom versi 2. Hubungi pengelola layanan.');
+  if (sheet.getMaxColumns() < SKM_.headers.length) fail_('SCHEMA_MISMATCH', 'Penyimpanan belum memakai 43 kolom versi 2. Hubungi pengelola layanan.');
   const headers = sheet.getRange(1, 1, 1, SKM_.headers.length).getValues()[0];
   if (!headers || !SKM_.headers.every(function (value, index) { return headers[index] === value; })) {
     fail_('SCHEMA_MISMATCH', 'Struktur penyimpanan tidak sesuai versi 2. Pengelola perlu menyiapkan spreadsheet yang benar.');
@@ -334,8 +337,8 @@ function serviceSummaryFormulas_(start, service) {
   const formulas = {};
   const firstQuestion = start + 5;
   const firstElement = firstQuestion;
-  const common = 'Jawaban!$D$2:$D,$B$3,Jawaban!$E$2:$E,$B$' + (start + 1) +
-    ',Jawaban!$H$2:$H,">="&$B$4,Jawaban!$H$2:$H,"<="&$E$4';
+  const common = 'DataSistem!$D$2:$D,$B$3,DataSistem!$E$2:$E,$B$' + (start + 1) +
+    ',DataSistem!$H$2:$H,">="&$B$4,DataSistem!$H$2:$H,"<="&$E$4';
   formulas['B' + (start + 2)] = '=COUNTIFS(' + common + ')';
   formulas['E' + (start + 2)] = service.minimum ?
     '=IF(B' + (start + 2) + '=0,"Belum ada jawaban",IF(B' + (start + 2) + '>=' + service.minimum + ',"Minimum terpenuhi","Belum mencapai ' + service.minimum + '"))' :
@@ -343,7 +346,7 @@ function serviceSummaryFormulas_(start, service) {
   for (let p = 1; p <= 16; p++) {
     const row = firstQuestion + p - 1;
     const column = columnName_(15 + p);
-    const range = 'Jawaban!$' + column + '$2:$' + column;
+    const range = 'DataSistem!$' + column + '$2:$' + column;
     formulas['B' + row] = '=COUNTIFS(' + common + ',' + range + ',">=1",' + range + ',"<=4")';
     formulas['C' + row] = '=IF(B' + row + '=0,"",AVERAGEIFS(' + range + ',' + common + ',' + range + ',">=1",' + range + ',"<=4"))';
   }

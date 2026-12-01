@@ -4,7 +4,7 @@ Website Survei Kepuasan Masyarakat untuk **GitHub Pages**, dengan penyimpanan me
 
 ## Status dan keputusan yang masih diperlukan
 
-- Paket dibuka dalam **mode pratinjau**: jawaban tidak dikirim ke server dan tidak masuk ke rekap.
+- Paket dibuka dalam **mode pratinjau**: jawaban tidak dikirim ke server dan tidak masuk ke rekap. Formulir sekarang meminta nama responden.
 - Identitas sementara adalah **Unit Pelayanan KPU**. Nama satuan kerja belum ditetapkan.
 - **Pratinjau website sudah terbit di [https://eci21.github.io/skm-kpu/](https://eci21.github.io/skm-kpu/)**. Build dan deployment GitHub Actions berhasil, dan halaman enam layanan sudah dibuka untuk verifikasi. Repository publik **[eci21/skm-kpu](https://github.com/eci21/skm-kpu)** menggunakan branch `main` dengan sumber Pages **GitHub Actions**.
 - Backend tersedia di `backend/`, tetapi masih harus dipasang dan diterbitkan pada akun Google pengelola. **Pengiriman ke spreadsheet sungguhan belum diuji.**
@@ -42,7 +42,7 @@ Profil berikut wajib diisi dengan kategori sesuai sumber:
 | Penyandang/pendamping penyandang disabilitas | Ya; Tidak |
 | Jenis disabilitas, hanya jika menjawab Ya | Fisik; Intelektual; Mental; Sensorik |
 
-Formulir tidak meminta nama atau NIK. Kritik dan saran dapat diisi tanpa menyertakan data pribadi. Profil disabilitas mencakup responden yang merupakan penyandang **atau pendamping**, sesuai bunyi sumber.
+Formulir meminta **nama responden**, tetapi tidak meminta NIK. Nama hanya disimpan pada spreadsheet privat pengelola, bukan pada website publik. Kritik dan saran dapat diisi tanpa menyertakan data pribadi. Profil disabilitas mencakup responden yang merupakan penyandang **atau pendamping**, sesuai bunyi sumber.
 
 Tanggal menerima layanan harus berada pada **1 Oktober–31 Desember 2026**, dan tidak boleh melewati hari ini menurut **WITA (`Asia/Makassar`)**. Karena itu, batas akhir yang dapat dipilih adalah tanggal yang lebih awal antara hari ini dan 31 Desember 2026.
 
@@ -113,7 +113,7 @@ Ikuti [`backend/README.md`](backend/README.md) untuk langkah rinci:
 4. Pasang URL `/exec` pada `endpoint`. Ubah `mode` ke `"live"` untuk uji sambungan setelah konfigurasi dan metode perhitungan dipastikan.
 5. Kirim data uji dari alamat Pages tanpa login akun pengelola. Cocokkan bukti penerimaan, satu baris jawaban, cabang hybrid, dan rekap layanan terkait. Hapus hanya baris uji sebelum mulai menerima respons masyarakat.
 
-Google Sheets tidak perlu dibagikan secara publik. Pengelola membaca rekap langsung dari spreadsheet dan dapat mengunduhnya melalui **File → Download → Microsoft Excel (.xlsx)**. Website tidak menyediakan halaman admin publik untuk membaca jawaban.
+Google Sheets memiliki tab **Jawaban** yang ringkas (nama, layanan, profil, P1–P16, dan saran) serta tab **Rekap**. Kolom ID, bukti, cap waktu, dan kunci teknis berada pada tab **DataSistem** yang disembunyikan dari tampilan biasa; jangan menghapusnya karena diperlukan untuk pengiriman dan perhitungan. Google Sheets tidak perlu dibagikan secara publik. Pengelola membaca rekap langsung dari spreadsheet dan dapat mengunduhnya melalui **File → Download → Microsoft Excel (.xlsx)**. Website tidak menyediakan halaman admin publik untuk membaca jawaban.
 
 Layar berhasil pada mode aktif hanya boleh muncul setelah server mengonfirmasi ID kiriman yang sesuai. Saat koneksi gagal, kirim ulang dari halaman yang sama agar ID dan isi kiriman tetap sama; jangan menutup halaman sebelum ada konfirmasi. Mode pratinjau menampilkan hasil simulasi, bukan bukti penyimpanan.
 
