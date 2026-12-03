@@ -1,6 +1,5 @@
-/* Identitas satuan kerja dan metode lima layanan non-PPID perlu dipastikan sebelum mode live. */
 window.SKM_CONFIG = Object.freeze({
-  institution: "Unit Pelayanan KPU",
+  institution: "KPU Kabupaten Sumbawa",
   institutionShort: "Survei Kepuasan Masyarakat",
   surveyId: "skm-kpu-tw4-2026",
   periodLabel: "Triwulan IV 2026",
@@ -9,8 +8,6 @@ window.SKM_CONFIG = Object.freeze({
   timeZone: "Asia/Makassar",
   mode: "preview",
   endpoint: "",
-  // Keputusan implementasi: pasangan a/b dirata-ratakan hanya untuk kanal yang digunakan.
-  // Template sumber hanya mempunyai kolom P1–P16; aturan pasangan belum dinyatakan eksplisit.
   hybridAggregation: "mean-relevant",
   services: [
     { id: "ppid", label: "Layanan Informasi/PPID", mode: "hybrid" },
